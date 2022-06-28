@@ -1,11 +1,11 @@
 {
   "name": "sistema-boticario",
   "version": "3.1.0",
-  "title": "Tokyo White NextJS Typescript Admin Dashboard",
+  "title": "Sistema Boticario",
   "description": "Production-ready updated admin dashboard powered by React and MUI (Material-UI) built on NextJS features hundreds of components and examples that will help you build faster and better apps.",
   "author": {
-    "name": "BloomUI.com",
-    "url": "https://bloomui.com"
+    "name": "Marcos Felipe",
+    "url": "https://www.boticario.com.br"
   },
   "private": true,
   "dependencies": {
@@ -87,6 +87,7 @@
     "dev": "next",
     "build": "next build",
     "start": "next start",
+    "postbuild": "next-sitemap",
     "export": "next export",
     "lint": "next lint",
     "lint-fix": "next lint --fix",
