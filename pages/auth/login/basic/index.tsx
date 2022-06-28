@@ -120,7 +120,7 @@ function LoginBasic() {
               {method === 'FirebaseAuth' && <LoginFirebaseAuth />}
               {method === 'JWT' && <LoginJWT />}
               {method === 'Amplify' && <LoginAmplify />}
-              {/* <Box my={4}>
+              <Box my={4}>
                 <Typography
                   component="span"
                   variant="subtitle2"
@@ -138,7 +138,7 @@ function LoginBasic() {
                 >
                   <b>Assine aqui</b>
                 </Link>
-              </Box> */}
+              </Box>
               {method !== 'Auth0' && (
                 <></>
                 // <Tooltip
