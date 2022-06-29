@@ -298,7 +298,7 @@ const EventDrawer: FC<AddEditEventModalProps> = ({
                   mb: 1
                 }}
                 severity="error"
-               >
+              >
                 {errors.end}
               </Alert>
             )}
