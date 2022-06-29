@@ -43,12 +43,6 @@ const dockerStandalone = {
   },
 }
 
-const typeScript = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-}
-
 const imageConfig = withImages(
   calendarTranspile({
     i18n: {
