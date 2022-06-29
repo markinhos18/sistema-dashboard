@@ -2,16 +2,16 @@ import * as Yup from 'yup';
 import type { FC } from 'react';
 import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
-import Link from 'src/components/Link';
+// import Link from 'src/components/Link';
 
 import {
-  Box,
+  // Box,
   Button,
   FormHelperText,
   TextField,
-  Checkbox,
-  Typography,
-  FormControlLabel,
+  // Checkbox,
+  // Typography,
+  // FormControlLabel,
   CircularProgress
 } from '@mui/material';
 import { useAuth } from 'src/hooks/useAuth';
@@ -93,7 +93,7 @@ export const LoginJWT: FC = (props) => {
         value={formik.values.password}
         variant="outlined"
       />
-      <Box
+      {/* <Box
         alignItems="center"
         display={{ xs: 'block', md: 'flex' }}
         justifyContent="space-between"
@@ -121,7 +121,7 @@ export const LoginJWT: FC = (props) => {
         <Link href="/auth/recover-password">
           <b>{t('Perdeu a senha')}</b>
         </Link>
-      </Box>
+      </Box> */}
 
       {Boolean(formik.touched.terms && formik.errors.terms) && (
         <FormHelperText error>{formik.errors.terms}</FormHelperText>

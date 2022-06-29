@@ -17,8 +17,8 @@ import { LoginAmplify } from 'src/content/Auth/Login/LoginAmplify';
 import { useTranslation } from 'react-i18next';
 import Logo from 'src/components/LogoSign';
 import BaseLayout from 'src/layouts/BaseLayout';
-import Link from 'src/components/Link';
-import { useRouter } from 'next/router';
+// import Link from 'src/components/Link';
+// import { useRouter } from 'next/router';
 
 // const icons = {
 //   Auth0: '/static/images/logo/auth0.svg',
@@ -76,8 +76,8 @@ const TopWrapper = styled(Box)(
 function LoginBasic() {
   const { method } = useAuth() as any;
   const { t }: { t: any } = useTranslation();
-  const router = useRouter();
-  const { demo } = router.query;
+  // const router = useRouter();
+  // const { demo } = router.query;
 
   return (
     <>
@@ -120,7 +120,7 @@ function LoginBasic() {
               {method === 'FirebaseAuth' && <LoginFirebaseAuth />}
               {method === 'JWT' && <LoginJWT />}
               {method === 'Amplify' && <LoginAmplify />}
-              <Box my={4}>
+              {/* <Box my={4}>
                 <Typography
                   component="span"
                   variant="subtitle2"
@@ -138,7 +138,7 @@ function LoginBasic() {
                 >
                   <b>Assine aqui</b>
                 </Link>
-              </Box>
+              </Box> */}
               {method !== 'Auth0' && (
                 <></>
                 // <Tooltip
