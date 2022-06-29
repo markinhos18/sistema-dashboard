@@ -120,7 +120,7 @@ function ApplicationsCalendar() {
   const mobile = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
   const { events } = useSelector((state) => state.calendar);
-  const [date, setDate] = useState<any>(new Date());
+  const [date, setDate] = useState<Date>(new Date());
   const [view, setView] = useState<View>(mobile ? 'listWeek' : 'dayGridMonth');
 
   const [drawer, setDrawer] = useState<any>({
