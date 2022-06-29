@@ -111,7 +111,7 @@ export const LoginJWT: FC = (props) => {
             label={
               <>
                 <Typography variant="body2">
-                  {t('Aceito os')}{' '}
+                  {t('Aceito os ghgfhf')}{' '}
                   <Link href="#">{t('termos e condições')}</Link>.
                 </Typography>
               </>
