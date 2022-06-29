@@ -6,7 +6,7 @@ import Sidebar from './Sidebar';
 import { Box, Card, Container, styled } from '@mui/material';
 
 interface DocsLayoutProps {
-  children?: ReactNode;
+  children?: any;
 }
 
 const MainWrapper = styled(Box)(
