@@ -147,7 +147,7 @@ const EventDrawer: FC<AddEditEventModalProps> = ({
         description: Yup.string().max(5000),
         end: Yup.date().when(
           'start',
-          (start: Date, schema: any) =>
+          (start: any, schema: any) =>
             start &&
             schema.min(start, t('The end date should be after start date'))
         ),
