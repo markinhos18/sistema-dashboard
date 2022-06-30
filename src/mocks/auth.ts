@@ -2,54 +2,7 @@ import type { User } from 'src/models/user';
 import { randomId } from 'src/utils/randomId';
 import { sign, decode, JWT_SECRET, JWT_EXPIRES_IN } from '../utils/jwt';
 import { wait } from 'src/utils/wait';
-
-const users = [
-  {
-    id: '1',
-    avatar: '/static/images/avatars/3.jpg',
-    location: 'San Francisco, USA',
-    username: 'admin',
-    email: 'teste@teste.com.br',
-    name: 'Marcos Felipe',
-    jobtitle: 'Full Stack Developer',
-    password: 'teste123',
-    role: 'admin',
-    posts: '27',
-    coverImg: '/static/images/placeholders/covers/5.jpg',
-    followers: '6513',
-    description: 'Curabitur at ipsum ac tellus semper interdum.'
-  },
-  {
-    id: '2',
-    avatar: '/static/images/avatars/3.jpg',
-    location: 'San Francisco, USA',
-    username: 'admin',
-    email: 'teste2@teste.com.br',
-    name: 'Marcos Felipe',
-    jobtitle: 'Full Stack Developer',
-    password: 'teste123',
-    role: 'admin',
-    posts: '27',
-    coverImg: '/static/images/placeholders/covers/5.jpg',
-    followers: '6513',
-    description: 'Curabitur at ipsum ac tellus semper interdum.'
-  },
-  {
-    id: '3',
-    avatar: '/static/images/avatars/3.jpg',
-    location: 'San Francisco, USA',
-    username: 'admin',
-    email: 'teste3@teste.com.br',
-    name: 'Marcos Felipe',
-    jobtitle: 'Full Stack Developer',
-    password: 'teste1234',
-    role: 'admin',
-    posts: '27',
-    coverImg: '/static/images/placeholders/covers/5.jpg',
-    followers: '6513',
-    description: 'Curabitur at ipsum ac tellus semper interdum.'
-  }
-];
+import  UsersApi  from '../data/users';
 
 class AuthApi {
   async login({ email, password }): Promise<string> {
@@ -57,7 +10,7 @@ class AuthApi {
 
     return new Promise((resolve, reject) => {
       try {
-        const user = users.find((_user) => _user.email === email);
+        const user = UsersApi.find((_user) => _user.email === email);
 
         if (!user || user.password !== password) {
           reject(new Error('A combinação de e-mail e senha não corresponde'));
@@ -81,7 +34,7 @@ class AuthApi {
 
     return new Promise((resolve, reject) => {
       try {
-        let user = users.find((_user) => _user.email === email);
+        let user = UsersApi.find((_user) => _user.email === email);
 
         if (user) {
           reject(new Error('o endereço de e-mail já está em uso'));
@@ -104,7 +57,7 @@ class AuthApi {
           description: null
         };
 
-        users.push(user);
+        UsersApi.push(user);
 
         const accessToken = sign({ userId: user.id }, JWT_SECRET, {
           expiresIn: JWT_EXPIRES_IN
@@ -123,7 +76,7 @@ class AuthApi {
       try {
         const { userId } = decode(accessToken) as any;
 
-        const user = users.find((_user) => _user.id === userId);
+        const user = UsersApi.find((_user) => _user.id === userId);
 
         if (!user) {
           reject(new Error('Invalid authorization token'));
