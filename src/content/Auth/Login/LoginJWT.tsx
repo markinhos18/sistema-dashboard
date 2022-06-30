@@ -26,22 +26,22 @@ export const LoginJWT: FC = (props) => {
 
   const formik = useFormik({
     initialValues: {
-      email: 'demo@example.com',
-      password: 'TokyoPass1@',
+      email: 'teste@teste.com.br',
+      password: 'teste123',
       terms: true,
       submit: null
     },
     validationSchema: Yup.object({
       email: Yup.string()
-        .email(t('The email provided should be a valid email address'))
+        .email(t('O e-mail fornecido deve ser um endereço de e-mail válido'))
         .max(255)
-        .required(t('The email field is required')),
+        .required(t('O campo de e-mail é obrigatório')),
       password: Yup.string()
         .max(255)
-        .required(t('The password field is required')),
+        .required(t('O campo de senha é necessária')),
       terms: Yup.boolean().oneOf(
         [true],
-        t('You must agree to our terms and conditions')
+        t('Você deve concordar com nossos termos e condições')
       )
     }),
     onSubmit: async (values, helpers): Promise<void> => {
@@ -72,7 +72,7 @@ export const LoginJWT: FC = (props) => {
         margin="normal"
         autoFocus
         helperText={formik.touched.email && formik.errors.email}
-        label={t('Email address')}
+        label={t('E-mail')}
         name="email"
         onBlur={formik.handleBlur}
         onChange={formik.handleChange}
@@ -85,7 +85,7 @@ export const LoginJWT: FC = (props) => {
         fullWidth
         margin="normal"
         helperText={formik.touched.password && formik.errors.password}
-        label={t('Password')}
+        label={t('Senha')}
         name="password"
         onBlur={formik.handleBlur}
         onChange={formik.handleChange}
