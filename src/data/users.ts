@@ -27,7 +27,7 @@ const users = [
     posts: '27',
     coverImg: '/static/images/placeholders/covers/5.jpg',
     followers: '6513',
-    description: 'Curabitur at ipsum ac tellus semper interdum.'
+    description: 'Curabitur at ipsum ac tellus semper intedum.'
   },
   {
     id: '3',
