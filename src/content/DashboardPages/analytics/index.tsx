@@ -1,8 +1,8 @@
 import { Grid } from '@mui/material';
 
-import PageHeader from 'src/content/Dashboards/Analytics/PageHeader';
+// import PageHeader from 'src/content/Dashboards/Analytics/PageHeader';
 import Footer from 'src/components/Footer';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+// import PageTitleWrapper from 'src/components/PageTitleWrapper';
 
 import AudienceOverview from 'src/content/Dashboards/Analytics/AudienceOverview';
 import Conversions from 'src/content/Dashboards/Analytics/Conversions';
@@ -17,18 +17,26 @@ import TrafficSources from 'src/content/Dashboards/Analytics/TrafficSources';
 function DashboardAnalyticsContent() {
   return (
     <>
-      <PageTitleWrapper>
+      {/* <PageTitleWrapper>
         <PageHeader />
-      </PageTitleWrapper>
+      </PageTitleWrapper> */}
       <Grid
         sx={{ px: 4 }}
         container
         direction="row"
         justifyContent="center"
         alignItems="stretch"
-        spacing={3}
+        spacing={0}
       >
-        <Grid item lg={8} md={6} xs={12}>
+        <div className="text">
+          <style jsx>{`
+            .text {
+              color: black;
+            }
+          `}</style>
+          ÁREA DE DASHBOARD EMBED
+        </div>
+        {/* <Grid item lg={8} md={6} xs={12}>
           <Grid
             container
             spacing={3}
@@ -64,7 +72,7 @@ function DashboardAnalyticsContent() {
         </Grid>
         <Grid item xs={12}>
           <TrafficSources />
-        </Grid>
+        </Grid> */}
       </Grid>
       <Footer />
     </>
