@@ -15,7 +15,7 @@ import Scrollbar from 'src/components/Scrollbar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 import SidebarMenu from 'src/layouts/AccentHeaderLayout/Sidebar/SidebarMenu';
 import SidebarTopSection from 'src/layouts/AccentHeaderLayout/Sidebar/SidebarTopSection';
-import ThemeSettings from 'src/components/ThemeSettings';
+// import ThemeSettings from 'src/components/ThemeSettings';
 import Logo from 'src/components/LogoSign';
 
 interface TopNavigationLayoutProps {
@@ -128,7 +128,7 @@ const TopNavigationLayout: FC<TopNavigationLayoutProps> = ({ children }) => {
               </Scrollbar>
             </SidebarWrapper>
           </Drawer>
-          <ThemeSettings />
+          {/* <ThemeSettings /> */}
         </MainContent>
       </MainWrapper>
     </>

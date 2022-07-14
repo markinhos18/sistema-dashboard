@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
-import ThemeSettings from 'src/components/ThemeSettings';
+// import ThemeSettings from 'src/components/ThemeSettings';
 
 interface CollapsedSidebarLayoutProps {
   children?: ReactNode;
@@ -47,7 +47,7 @@ const CollapsedSidebarLayout: FC<CollapsedSidebarLayoutProps> = ({
           }}
         >
           <Box display="block">{children}</Box>
-          <ThemeSettings />
+          {/* <ThemeSettings /> */}
         </Box>
       </Box>
     </>

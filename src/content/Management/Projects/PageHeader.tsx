@@ -3,123 +3,123 @@ import * as Yup from 'yup';
 import { Formik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { wait } from 'src/utils/wait';
-import dynamic from 'next/dynamic';
-import 'react-quill/dist/quill.snow.css';
+// import dynamic from 'next/dynamic';
+// import 'react-quill/dist/quill.snow.css';
 
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+// const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 import {
-  styled,
+  // styled,
   Grid,
   Dialog,
   DialogTitle,
-  Divider,
-  Alert,
-  Chip,
+  // Divider,
+  // Alert,
+  // Chip,
   DialogContent,
   Box,
   Zoom,
-  ListItem,
-  List,
-  ListItemText,
+  // ListItem,
+  // List,
+  // ListItemText,
   Typography,
   TextField,
   CircularProgress,
-  Avatar,
-  Autocomplete,
+  // Avatar,
+  // Autocomplete,
   Button,
   useTheme
 } from '@mui/material';
-import DatePicker from '@mui/lab/DatePicker';
-import { useDropzone } from 'react-dropzone';
+// import DatePicker from '@mui/lab/DatePicker';
+// import { useDropzone } from 'react-dropzone';
 import { useSnackbar } from 'notistack';
-import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
-import CloudUploadTwoToneIcon from '@mui/icons-material/CloudUploadTwoTone';
-import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
-import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
+// import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
+// import CloudUploadTwoToneIcon from '@mui/icons-material/CloudUploadTwoTone';
+// import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
+// import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 
-const BoxUploadWrapper = styled(Box)(
-  ({ theme }) => `
-    border-radius: ${theme.general.borderRadius};
-    padding: ${theme.spacing(3)};
-    background: ${theme.colors.alpha.black[5]};
-    border: 1px dashed ${theme.colors.alpha.black[30]};
-    outline: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: ${theme.transitions.create(['border', 'background'])};
+// const BoxUploadWrapper = styled(Box)(
+//   ({ theme }) => `
+//     border-radius: ${theme.general.borderRadius};
+//     padding: ${theme.spacing(3)};
+//     background: ${theme.colors.alpha.black[5]};
+//     border: 1px dashed ${theme.colors.alpha.black[30]};
+//     outline: none;
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     justify-content: center;
+//     transition: ${theme.transitions.create(['border', 'background'])};
 
-    &:hover {
-      background: ${theme.colors.alpha.white[100]};
-      border-color: ${theme.colors.primary.main};
-    }
-`
-);
+//     &:hover {
+//       background: ${theme.colors.alpha.white[100]};
+//       border-color: ${theme.colors.primary.main};
+//     }
+// `
+// );
 
-const EditorWrapper = styled(Box)(
-  ({ theme }) => `
+// const EditorWrapper = styled(Box)(
+//   ({ theme }) => `
 
-    .ql-editor {
-      min-height: 100px;
-    }
+//     .ql-editor {
+//       min-height: 100px;
+//     }
 
-    .ql-toolbar.ql-snow {
-      border-top-left-radius: ${theme.general.borderRadius};
-      border-top-right-radius: ${theme.general.borderRadius};
-    }
+//     .ql-toolbar.ql-snow {
+//       border-top-left-radius: ${theme.general.borderRadius};
+//       border-top-right-radius: ${theme.general.borderRadius};
+//     }
 
-    .ql-toolbar.ql-snow,
-    .ql-container.ql-snow {
-      border-color: ${theme.colors.alpha.black[30]};
-    }
+//     .ql-toolbar.ql-snow,
+//     .ql-container.ql-snow {
+//       border-color: ${theme.colors.alpha.black[30]};
+//     }
 
-    .ql-container.ql-snow {
-      border-bottom-left-radius: ${theme.general.borderRadius};
-      border-bottom-right-radius: ${theme.general.borderRadius};
-    }
+//     .ql-container.ql-snow {
+//       border-bottom-left-radius: ${theme.general.borderRadius};
+//       border-bottom-right-radius: ${theme.general.borderRadius};
+//     }
 
-    &:hover {
-      .ql-toolbar.ql-snow,
-      .ql-container.ql-snow {
-        border-color: ${theme.colors.alpha.black[50]};
-      }
-    }
-`
-);
+//     &:hover {
+//       .ql-toolbar.ql-snow,
+//       .ql-container.ql-snow {
+//         border-color: ${theme.colors.alpha.black[50]};
+//       }
+//     }
+// `
+// );
 
-const AvatarWrapper = styled(Avatar)(
-  ({ theme }) => `
-    background: ${theme.colors.primary.lighter};
-    color: ${theme.colors.primary.main};
-    width: ${theme.spacing(7)};
-    height: ${theme.spacing(7)};
-`
-);
+// const AvatarWrapper = styled(Avatar)(
+//   ({ theme }) => `
+//     background: ${theme.colors.primary.lighter};
+//     color: ${theme.colors.primary.main};
+//     width: ${theme.spacing(7)};
+//     height: ${theme.spacing(7)};
+// `
+// );
 
-const AvatarSuccess = styled(Avatar)(
-  ({ theme }) => `
-    background: ${theme.colors.success.light};
-    width: ${theme.spacing(7)};
-    height: ${theme.spacing(7)};
-`
-);
+// const AvatarSuccess = styled(Avatar)(
+//   ({ theme }) => `
+//     background: ${theme.colors.success.light};
+//     width: ${theme.spacing(7)};
+//     height: ${theme.spacing(7)};
+// `
+// );
 
-const AvatarDanger = styled(Avatar)(
-  ({ theme }) => `
-    background: ${theme.colors.error.light};
-    width: ${theme.spacing(7)};
-    height: ${theme.spacing(7)};
-`
-);
+// const AvatarDanger = styled(Avatar)(
+//   ({ theme }) => `
+//     background: ${theme.colors.error.light};
+//     width: ${theme.spacing(7)};
+//     height: ${theme.spacing(7)};
+// `
+// );
 
-const projectTags = [
-  { title: 'Development' },
-  { title: 'Design Project' },
-  { title: 'Marketing Research' },
-  { title: 'Software' }
-];
+// const projectTags = [
+//   { title: 'Development' },
+//   { title: 'Design Project' },
+//   { title: 'Marketing Research' },
+//   { title: 'Software' }
+// ];
 
 function PageHeader() {
   const { t }: { t: any } = useTranslation();
@@ -127,56 +127,56 @@ function PageHeader() {
   const { enqueueSnackbar } = useSnackbar();
   const theme = useTheme();
 
-  const members = [
-    {
-      avatar: '/static/images/avatars/1.jpg',
-      name: 'Maren Lipshutz'
-    },
-    {
-      avatar: '/static/images/avatars/2.jpg',
-      name: 'Zain Vetrovs'
-    },
-    {
-      avatar: '/static/images/avatars/3.jpg',
-      name: 'Hanna Siphron'
-    },
-    {
-      avatar: '/static/images/avatars/4.jpg',
-      name: 'Cristofer Aminoff'
-    },
-    {
-      avatar: '/static/images/avatars/5.jpg',
-      name: 'Maria Calzoni'
-    }
-  ];
+  // const members = [
+  //   {
+  //     avatar: '/static/images/avatars/1.jpg',
+  //     name: 'Maren Lipshutz'
+  //   },
+  //   {
+  //     avatar: '/static/images/avatars/2.jpg',
+  //     name: 'Zain Vetrovs'
+  //   },
+  //   {
+  //     avatar: '/static/images/avatars/3.jpg',
+  //     name: 'Hanna Siphron'
+  //   },
+  //   {
+  //     avatar: '/static/images/avatars/4.jpg',
+  //     name: 'Cristofer Aminoff'
+  //   },
+  //   {
+  //     avatar: '/static/images/avatars/5.jpg',
+  //     name: 'Maria Calzoni'
+  //   }
+  // ];
 
-  const {
-    acceptedFiles,
-    isDragActive,
-    isDragAccept,
-    isDragReject,
-    getRootProps,
-    getInputProps
-  } = useDropzone({
-    accept: {
-      'image/png': ['.png'],
-      'image/jpeg': ['.jpg']
-    }
-  });
+  // const {
+  //   acceptedFiles,
+  //   // isDragActive,
+  //   // isDragAccept,
+  //   // isDragReject,
+  //   // getRootProps,
+  //   // getInputProps
+  // } = useDropzone({
+  //   accept: {
+  //     'image/png': ['.png'],
+  //     'image/jpeg': ['.jpg']
+  //   }
+  // });
 
-  const files = acceptedFiles.map((file, index) => (
-    <ListItem disableGutters component="div" key={index}>
-      <ListItemText primary={file.name} />
-      <b>{file.size} bytes</b>
-      <Divider />
-    </ListItem>
-  ));
+  // const files = acceptedFiles.map((file, index) => (
+  //   <ListItem disableGutters component="div" key={index}>
+  //     <ListItemText primary={file.name} />
+  //     <b>{file.size} bytes</b>
+  //     <Divider />
+  //   </ListItem>
+  // ));
 
-  const [value, setValue] = useState<Date | null>(null);
+  // const [value, setValue] = useState<Date | null>(null);
 
-  const handleCreateProjectOpen = () => {
-    setOpen(true);
-  };
+  // const handleCreateProjectOpen = () => {
+  //   setOpen(true);
+  // };
 
   const handleCreateProjectClose = () => {
     setOpen(false);
@@ -197,16 +197,17 @@ function PageHeader() {
 
   return (
     <>
+     
       <Grid container justifyContent="space-between" alignItems="center">
         <Grid item>
           <Typography variant="h3" component="h3" gutterBottom>
-            {t('Projects')}
+            {t('Consulta Jobs ArqNinja')}
           </Typography>
           <Typography variant="subtitle2">
             {t('These are your active projects')}
           </Typography>
         </Grid>
-        <Grid item>
+        {/* <Grid item>
           <Button
             sx={{
               mt: { xs: 2, sm: 0 }
@@ -217,7 +218,7 @@ function PageHeader() {
           >
             {t('Create new project')}
           </Button>
-        </Grid>
+        </Grid> */}
       </Grid>
       <Dialog
         fullWidth
@@ -298,7 +299,7 @@ function PageHeader() {
                       }}
                       alignSelf="center"
                     >
-                      <b>{t('Project title')}:</b>
+                      <b>{t('DocKey')}:</b>
                     </Box>
                   </Grid>
                   <Grid
@@ -315,21 +316,30 @@ function PageHeader() {
                       fullWidth
                       helperText={touched.title && errors.title}
                       name="title"
-                      placeholder={t('Project title here...')}
+                      placeholder={t('DocKey')}
                       onBlur={handleBlur}
                       onChange={handleChange}
                       value={values.title}
                       variant="outlined"
                     />
                   </Grid>
-                  <Grid item xs={12} sm={4} md={3} textAlign={{ sm: 'right' }}>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={4}
+                    md={3}
+                    justifyContent="flex-end"
+                    textAlign={{ sm: 'right' }}
+                  >
                     <Box
                       pr={3}
                       sx={{
+                        pt: `${theme.spacing(2)}`,
                         pb: { xs: 1, md: 0 }
                       }}
+                      alignSelf="center"
                     >
-                      <b>{t('Description')}:</b>
+                      <b>{t('DocType')}:</b>
                     </Box>
                   </Grid>
                   <Grid
@@ -341,11 +351,245 @@ function PageHeader() {
                     sm={8}
                     md={9}
                   >
+                    <TextField
+                      error={Boolean(touched.title && errors.title)}
+                      fullWidth
+                      helperText={touched.title && errors.title}
+                      name="title"
+                      placeholder={t('Config-Batch-Database')}
+                      onBlur={handleBlur}
+                      onChange={handleChange}
+                      value={values.title}
+                      variant="outlined"
+                    />
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={12}
+                    sm={4}
+                    md={3}
+                    justifyContent="flex-end"
+                    textAlign={{ sm: 'right' }}
+                  >
+                    <Box
+                      pr={3}
+                      sx={{
+                        pt: `${theme.spacing(2)}`,
+                        pb: { xs: 1, md: 0 }
+                      }}
+                      alignSelf="center"
+                    >
+                      <b>{t('DocStatus')}:</b>
+                    </Box>
+                  </Grid>
+                  <Grid
+                    sx={{
+                      mb: `${theme.spacing(3)}`
+                    }}
+                    item
+                    xs={12}
+                    sm={8}
+                    md={9}
+                  >
+                    <TextField
+                      error={Boolean(touched.title && errors.title)}
+                      fullWidth
+                      helperText={touched.title && errors.title}
+                      name="title"
+                      placeholder={t('1')}
+                      onBlur={handleBlur}
+                      onChange={handleChange}
+                      value={values.title}
+                      variant="outlined"
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={4}
+                    md={3}
+                    justifyContent="flex-end"
+                    textAlign={{ sm: 'right' }}
+                  >
+                    <Box
+                      pr={3}
+                      sx={{
+                        pt: `${theme.spacing(2)}`,
+                        pb: { xs: 1, md: 0 }
+                      }}
+                      alignSelf="center"
+                    >
+                      <b>{t('ValueStreamID')}:</b>
+                    </Box>
+                  </Grid>
+                  <Grid
+                    sx={{
+                      mb: `${theme.spacing(3)}`
+                    }}
+                    item
+                    xs={12}
+                    sm={8}
+                    md={9}
+                  >
+                    <TextField
+                      error={Boolean(touched.title && errors.title)}
+                      fullWidth
+                      helperText={touched.title && errors.title}
+                      name="title"
+                      placeholder={t('1')}
+                      onBlur={handleBlur}
+                      onChange={handleChange}
+                      value={values.title}
+                      variant="outlined"
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={4}
+                    md={3}
+                    justifyContent="flex-end"
+                    textAlign={{ sm: 'right' }}
+                  >
+                    <Box
+                      pr={3}
+                      sx={{
+                        pt: `${theme.spacing(2)}`,
+                        pb: { xs: 1, md: 0 }
+                      }}
+                      alignSelf="center"
+                    >
+                      <b>{t('DocVersion')}:</b>
+                    </Box>
+                  </Grid>
+                  <Grid
+                    sx={{
+                      mb: `${theme.spacing(3)}`
+                    }}
+                    item
+                    xs={12}
+                    sm={8}
+                    md={9}
+                  >
+                    <TextField
+                      error={Boolean(touched.title && errors.title)}
+                      fullWidth
+                      helperText={touched.title && errors.title}
+                      name="title"
+                      placeholder={t('1')}
+                      onBlur={handleBlur}
+                      onChange={handleChange}
+                      value={values.title}
+                      variant="outlined"
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={4}
+                    md={3}
+                    justifyContent="flex-end"
+                    textAlign={{ sm: 'right' }}
+                  >
+                    <Box
+                      pr={3}
+                      sx={{
+                        pt: `${theme.spacing(2)}`,
+                        pb: { xs: 1, md: 0 }
+                      }}
+                      alignSelf="center"
+                    >
+                      <b>{t('Tbl-Origem')}:</b>
+                    </Box>
+                  </Grid>
+                  <Grid
+                    sx={{
+                      mb: `${theme.spacing(3)}`
+                    }}
+                    item
+                    xs={12}
+                    sm={8}
+                    md={9}
+                  >
+                    <TextField
+                      error={Boolean(touched.title && errors.title)}
+                      fullWidth
+                      helperText={touched.title && errors.title}
+                      name="title"
+                      placeholder={t('1')}
+                      onBlur={handleBlur}
+                      onChange={handleChange}
+                      value={values.title}
+                      variant="outlined"
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={4}
+                    md={3}
+                    justifyContent="flex-end"
+                    textAlign={{ sm: 'right' }}
+                  >
+                    <Box
+                      pr={3}
+                      sx={{
+                        pt: `${theme.spacing(2)}`,
+                        pb: { xs: 1, md: 0 }
+                      }}
+                      alignSelf="center"
+                    >
+                      <b>{t('Tbl-Destino')}:</b>
+                    </Box>
+                  </Grid>
+                  <Grid
+                    sx={{
+                      mb: `${theme.spacing(3)}`
+                    }}
+                    item
+                    xs={12}
+                    sm={8}
+                    md={9}
+                  >
+                    <TextField
+                      error={Boolean(touched.title && errors.title)}
+                      fullWidth
+                      helperText={touched.title && errors.title}
+                      name="title"
+                      placeholder={t('1')}
+                      onBlur={handleBlur}
+                      onChange={handleChange}
+                      value={values.title}
+                      variant="outlined"
+                    />
+                  </Grid>
+
+
+                  {/* <Grid item xs={12} sm={4} md={3} textAlign={{ sm: 'right' }}>
+                    <Box
+                      pr={3}
+                      sx={{
+                        pb: { xs: 1, md: 0 }
+                      }}
+                    >
+                      <b>{t('Description')}:</b>
+                    </Box>
+                  </Grid> */}
+                  {/* <Grid
+                    sx={{
+                      mb: `${theme.spacing(3)}`
+                    }}
+                    item
+                    xs={12}
+                    sm={8}
+                    md={9}
+                  >
                     <EditorWrapper>
                       <ReactQuill />
                     </EditorWrapper>
-                  </Grid>
-                  <Grid
+                  </Grid> */}
+                  {/* <Grid
                     item
                     xs={12}
                     sm={4}
@@ -391,8 +635,8 @@ function PageHeader() {
                         />
                       )}
                     />
-                  </Grid>
-                  <Grid item xs={12} sm={4} md={3} textAlign={{ sm: 'right' }}>
+                  </Grid> */}
+                  {/* <Grid item xs={12} sm={4} md={3} textAlign={{ sm: 'right' }}>
                     <Box
                       pr={3}
                       sx={{
@@ -478,8 +722,8 @@ function PageHeader() {
                         </List>
                       </>
                     )}
-                  </Grid>
-                  <Grid
+                  </Grid> */}
+                  {/* <Grid
                     item
                     xs={12}
                     sm={4}
@@ -549,8 +793,8 @@ function PageHeader() {
                         ))
                       }
                     />
-                  </Grid>
-                  <Grid
+                  </Grid> */}
+                  {/* <Grid
                     item
                     xs={12}
                     sm={4}
@@ -590,7 +834,7 @@ function PageHeader() {
                         />
                       )}
                     />
-                  </Grid>
+                  </Grid> */}
 
                   <Grid
                     item

@@ -2,7 +2,7 @@ import { FC, ReactNode } from 'react';
 import { Box, useTheme } from '@mui/material';
 import PropTypes from 'prop-types';
 
-import ThemeSettings from 'src/components/ThemeSettings';
+// import ThemeSettings from 'src/components/ThemeSettings';
 
 import Sidebar from './Sidebar';
 import Header from './Header';
@@ -40,7 +40,7 @@ const AccentSidebarLayout: FC<AccentSidebarLayoutProps> = ({ children }) => {
         >
           <Box flexGrow={1}>{children}</Box>
         </Box>
-        <ThemeSettings />
+        {/* <ThemeSettings /> */}
       </Box>
     </>
   );
