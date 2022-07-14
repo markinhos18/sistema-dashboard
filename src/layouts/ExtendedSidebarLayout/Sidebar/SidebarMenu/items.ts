@@ -258,11 +258,13 @@ const menuItems: MenuItems[] = [
           },
           {
             name: 'Novo job',
-            link: '/management/projects'
+            // link: '/management/projects'
+            link: '/dashboards/tasks'
           },
           {
             name: 'Consulta Job',
-            link: '/applications/projects-board'
+            // link: '/applications/consulta-job'
+            link: '/management/projects'
           }
 
           // {

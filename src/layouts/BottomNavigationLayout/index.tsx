@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import BottomBar from './BottomBar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 import SidebarMenu from 'src/layouts/BoxedSidebarLayout/Sidebar/SidebarMenu';
-import ThemeSettings from './ThemeSettings';
+// import ThemeSettings from './ThemeSettings';
 import Scrollbar from 'src/components/Scrollbar';
 import Logo from 'src/components/LogoSign';
 import SidebarTopSection from 'src/layouts/AccentHeaderLayout/Sidebar/SidebarTopSection';
@@ -97,7 +97,7 @@ const BottomNavigationLayout: FC<BottomNavigationLayoutProps> = ({
           }}
         >
           <Scrollbar>{children}</Scrollbar>
-          <ThemeSettings />
+          {/* <ThemeSettings /> */}
         </MainContent>
         <BottomBar />
       </MainWrapper>

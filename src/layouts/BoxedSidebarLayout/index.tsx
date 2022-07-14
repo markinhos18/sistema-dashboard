@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
-import ThemeSettings from 'src/components/ThemeSettings';
+// import ThemeSettings from 'src/components/ThemeSettings';
 
 interface BoxedSidebarLayoutProps {
   children?: ReactNode;
@@ -107,7 +107,7 @@ const BoxedSidebarLayout: FC<BoxedSidebarLayoutProps> = ({ children }) => {
               {children}
             </Box>
           </Box>
-          <ThemeSettings />
+          {/* <ThemeSettings /> */}
         </Box>
       </Box>
     </>

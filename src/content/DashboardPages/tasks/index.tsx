@@ -1,31 +1,26 @@
 import { ChangeEvent, useState } from 'react';
 
-import PageHeader from 'src/content/Dashboards/Tasks/PageHeader';
+import PageHeader from 'src/content/Dashboards/Analytics/PageHeader';
+import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import FormSGBD from 'src/components/Forms/FormSGBD';
+import FormFiles from 'src/components/Forms/FormFiles';
+import FormSAP from 'src/components/Forms/FormSAP';
+import FormStreaming from 'src/components/Forms/FormStreaming';
 import Footer from 'src/components/Footer';
 import {
   Grid,
   Tab,
   Tabs,
   Typography,
-  Divider,
   Card,
   Box,
-  Button,
-  useTheme,
-  Avatar,
-  styled
+  // useTheme,
+  styled,
+  
 } from '@mui/material';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
 
-import TeamOverview from 'src/content/Dashboards/Tasks/TeamOverview';
-import TasksAnalytics from 'src/content/Dashboards/Tasks/TasksAnalytics';
-import Performance from 'src/content/Dashboards/Tasks/Performance';
-import Projects from 'src/content/Dashboards/Tasks/Projects';
-import Checklist from 'src/content/Dashboards/Tasks/Checklist';
-import Profile from 'src/content/Dashboards/Tasks/Profile';
-import TaskSearch from 'src/content/Dashboards/Tasks/TaskSearch';
+
 import { useTranslation } from 'react-i18next';
-import NotificationsActiveTwoToneIcon from '@mui/icons-material/NotificationsActiveTwoTone';
 
 const TabsContainerWrapper = styled(Box)(
   ({ theme }) => `
@@ -109,41 +104,35 @@ const TabsContainerWrapper = styled(Box)(
   `
 );
 
-const AvatarPrimary = styled(Avatar)(
-  ({ theme }) => `
-      background-color: ${theme.colors.primary.lighter};
-      color: ${theme.colors.primary.main};
-      width: ${theme.spacing(10)};
-      height: ${theme.spacing(10)};
-      margin: 0 auto ${theme.spacing(2)};
-
-      .MuiSvgIcon-root {
-        font-size: ${theme.typography.pxToRem(42)};
-      }
-`
-);
 
 function DashboardTasksContent() {
   const { t }: { t: any } = useTranslation();
-  const theme = useTheme();
 
-  const [currentTab, setCurrentTab] = useState<string>('analytics');
+  
+  // const theme = useTheme();
+
+  const [currentTab, setCurrentTab] = useState<string>('sgbd');
 
   const tabs = [
-    { value: 'analytics', label: t('Analytics Overview') },
-    { value: 'taskSearch', label: t('Task Search') },
-    { value: 'projectsBoard', label: t('Projects Board') }
+    { value: 'sgbd', label: t('SGBD') },
+    { value: 'files', label: t('FILES') },
+    { value: 'sap', label: t('SAP') },
+    { value: 'streaming', label: t('STREAMING') }
   ];
 
-  const handleTabsChange = (_event: ChangeEvent<{}>, value: string): void => {
+  const handleTabsChange = (_event: ChangeEvent<any>, value: string): void => {
     setCurrentTab(value);
   };
+
+
+
 
   return (
     <>
       <PageTitleWrapper>
         <PageHeader />
       </PageTitleWrapper>
+
       <TabsContainerWrapper>
         <Tabs
           onChange={handleTabsChange}
@@ -171,73 +160,7 @@ function DashboardTasksContent() {
           alignItems="stretch"
           spacing={0}
         >
-          {currentTab === 'analytics' && (
-            <>
-              <Grid item xs={12}>
-                <Box p={4}>
-                  <TeamOverview />
-                </Box>
-              </Grid>
-              <Grid item xs={12}>
-                <Divider />
-                <Box
-                  p={4}
-                  sx={{
-                    background: `${theme.colors.alpha.black[5]}`
-                  }}
-                >
-                  <Grid container spacing={4}>
-                    <Grid item xs={12} sm={6} md={8}>
-                      <TasksAnalytics />
-                    </Grid>
-                    <Grid item xs={12} sm={6} md={4}>
-                      <Performance />
-                    </Grid>
-                  </Grid>
-                </Box>
-                <Divider />
-              </Grid>
-              <Grid item xs={12}>
-                <Box p={4}>
-                  <Projects />
-                </Box>
-                <Divider />
-              </Grid>
-              <Grid item xs={12}>
-                <Box
-                  sx={{
-                    background: `${theme.colors.alpha.black[5]}`
-                  }}
-                >
-                  <Grid container spacing={0}>
-                    <Grid item xs={12} md={6}>
-                      <Box
-                        p={4}
-                        sx={{
-                          background: `${theme.colors.alpha.white[70]}`
-                        }}
-                      >
-                        <Checklist />
-                      </Box>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <Box p={4}>
-                        <Profile />
-                      </Box>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Grid>
-            </>
-          )}
-          {currentTab === 'taskSearch' && (
-            <Grid item xs={12}>
-              <Box p={4}>
-                <TaskSearch />
-              </Box>
-            </Grid>
-          )}
-          {currentTab === 'projectsBoard' && (
+          {currentTab === 'sgbd' && (
             <Grid item xs={12}>
               <Box
                 sx={{
@@ -245,36 +168,61 @@ function DashboardTasksContent() {
                   textAlign: 'center'
                 }}
               >
-                <AvatarPrimary>
-                  <NotificationsActiveTwoToneIcon />
-                </AvatarPrimary>
-                <Typography variant="h2">{t('No boards available')}</Typography>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    pt: 1,
-                    pb: 3
-                  }}
-                  fontWeight="normal"
-                  color="text.secondary"
-                >
-                  {t(
-                    'Browse the projects board application or create a new one right here'
-                  )}
-                  !
-                </Typography>
-                <Button
-                  color="primary"
-                  variant="outlined"
-                  sx={{
-                    borderWidth: '2px',
-                    '&:hover': {
-                      borderWidth: '2px'
-                    }
-                  }}
-                >
-                  {t('Create project board')}
-                </Button>
+                <Typography variant="h2">{t('Formulário SGBD')}</Typography>
+
+                <FormSGBD />
+
+
+              </Box>
+            </Grid>
+          )}
+          {currentTab === 'files' && (
+            <Grid item xs={12}>
+              <Box
+                sx={{
+                  py: { xs: 3, md: 8, lg: 12 },
+                  textAlign: 'center'
+                }}
+              >
+                <Typography variant="h2">{t('Form files')}</Typography>
+
+                <FormFiles /> 
+ 
+              </Box>
+            </Grid>
+          )}
+          {currentTab === 'sap' && (
+            <Grid item xs={12}>
+              <Box
+                sx={{
+                  py: { xs: 3, md: 8, lg: 12 },
+                  textAlign: 'center'
+                }}
+              >
+                <Typography variant="h2">{t('Form SAP')}</Typography>
+                
+                <FormSAP /> 
+
+
+              </Box>
+            </Grid>
+          )}
+          {currentTab === 'streaming' && (
+            <Grid item xs={12}>
+              <Box
+                sx={{
+                  py: { xs: 3, md: 8, lg: 12 },
+                  textAlign: 'center'
+                }}
+              >
+                <Typography variant="h2">{t('Form de Streaming')}</Typography>
+                
+                
+                <FormStreaming />
+
+
+
+
               </Box>
             </Grid>
           )}
