@@ -19,7 +19,7 @@ import {
   Divider,
   Tooltip,
   IconButton,
-  // InputAdornment,
+  InputAdornment,
   MenuItem,
   AvatarGroup,
   Table,
@@ -29,8 +29,8 @@ import {
   TablePagination,
   TableContainer,
   TableRow,
-  // ToggleButton,
-  // ToggleButtonGroup,
+  ToggleButton,
+  ToggleButtonGroup,
   LinearProgress,
   TextField,
   Button,
@@ -90,9 +90,9 @@ import StopTwoToneIcon from '@mui/icons-material/StopTwoTone';
 import CodeTwoToneIcon from '@mui/icons-material/CodeTwoTone';
 import Label from 'src/components/Label';
 import BulkActions from './BulkActions';
-// import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
-// import GridViewTwoToneIcon from '@mui/icons-material/GridViewTwoTone';
-// import TableRowsTwoToneIcon from '@mui/icons-material/TableRowsTwoTone';
+import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
+import GridViewTwoToneIcon from '@mui/icons-material/GridViewTwoTone';
+import TableRowsTwoToneIcon from '@mui/icons-material/TableRowsTwoTone';
 // import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import { useSnackbar } from 'notistack';
 import { formatDistance, format } from 'date-fns';
@@ -695,7 +695,7 @@ const Results: FC<ResultsProps> = ({ projects }) => {
               sx={{ p: 1, mb: 0}}
             >
                 <Grid container spacing={2}>
-                  {/* <Grid item xs={12}>
+                  <Grid item xs={12} display="none">
                     <Box p={1}>
                       <TextField
                         sx={{
@@ -715,7 +715,7 @@ const Results: FC<ResultsProps> = ({ projects }) => {
                         variant="outlined"
                       />
                     </Box>
-                  </Grid> */}
+                  </Grid>
                   <Grid item xs={12} sm={6} md={3}>
                     <Box p={1}>
                       <Autocomplete
@@ -803,12 +803,13 @@ const Results: FC<ResultsProps> = ({ projects }) => {
                       </FormControl>
                     </Box>
                   </Grid>
-                  {/* <Grid
+                  <Grid
                     item
                     xs={12}
                     md={3}
-                    display="flex"
+                    display="none"
                     justifyContent={{ xs: 'center', md: 'flex-end' }}
+                    
                   >
                     <Box p={1}>
                       <ToggleButtonGroup
@@ -824,7 +825,7 @@ const Results: FC<ResultsProps> = ({ projects }) => {
                         </ToggleButton>
                       </ToggleButtonGroup>
                     </Box>
-                  </Grid> */}
+                  </Grid>
                 </Grid>
             </Card>
 
@@ -1856,7 +1857,7 @@ const Results: FC<ResultsProps> = ({ projects }) => {
               sx={{ p: 1, mb: 0}}
             >
                 <Grid container spacing={2}>
-                  {/* <Grid item xs={12}>
+                  <Grid item xs={12}>
                     <Box p={1}>
                       <TextField
                         sx={{
@@ -1876,7 +1877,7 @@ const Results: FC<ResultsProps> = ({ projects }) => {
                         variant="outlined"
                       />
                     </Box>
-                  </Grid> */}
+                  </Grid>
                   <Grid item xs={12} sm={6} md={3}>
                     <Box p={1}>
                       <Autocomplete
@@ -1964,7 +1965,7 @@ const Results: FC<ResultsProps> = ({ projects }) => {
                       </FormControl>
                     </Box>
                   </Grid>
-                  {/* <Grid
+                  <Grid
                     item
                     xs={12}
                     md={3}
@@ -1985,7 +1986,7 @@ const Results: FC<ResultsProps> = ({ projects }) => {
                         </ToggleButton>
                       </ToggleButtonGroup>
                     </Box>
-                  </Grid> */}
+                  </Grid>
                 </Grid>
             </Card>
 
