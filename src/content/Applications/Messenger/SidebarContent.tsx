@@ -117,7 +117,7 @@ function SidebarContent() {
     { value: 'archived', label: t('Archived') }
   ];
 
-  const handleTabsChange = (_event: ChangeEvent<{}>, value: string): void => {
+  const handleTabsChange = (_event: ChangeEvent<any>, value: string): void => {
     setCurrentTab(value);
   };
 

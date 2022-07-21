@@ -68,9 +68,10 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   const { children } = props;
   const [state, dispatch] = useReducer(reducer, initialAuthState);
 
+  // console.log(firebase)
   useEffect(
     () =>
-      firebase.auth().onAuthStateChanged((user) => {
+      {firebase.auth().onAuthStateChanged((user) => {
         if (user) {
           dispatch({
             type: 'AUTH_STATE_CHANGED',
@@ -78,7 +79,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
               isAuthenticated: true,
               user: {
                 id: user.uid,
-                jobtitle: 'Full Stack Developer',
+                jobtitle: 'Lead Developer',
                 avatar: user.photoURL,
                 email: user.email,
                 name: user.displayName || user.email,
@@ -102,7 +103,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
             }
           });
         }
-      }),
+      })},
     [dispatch]
   );
 
@@ -129,6 +130,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   };
 
   return (
+    
     <AuthContext.Provider
       value={{
         ...state,
@@ -140,7 +142,9 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       }}
     >
       {children}
+      
     </AuthContext.Provider>
+   
   );
 };
 

@@ -20,6 +20,7 @@ import AdapterDateFns from '@mui/lab/AdapterDateFns';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import useScrollTop from 'src/hooks/useScrollTop';
 import { SnackbarProvider } from 'notistack';
+// import { AuthConsumer, AuthProvider } from 'src/contexts/FirebaseAuthContext';
 import { AuthConsumer, AuthProvider } from 'src/contexts/JWTAuthContext';
 
 const clientSideEmotionCache = createEmotionCache();
@@ -45,7 +46,7 @@ function TokyoApp(props: TokyoAppProps) {
   return (
     <CacheProvider value={emotionCache}>
       <Head>
-        <title>Tokyo White NextJS Typescript Admin Dashboard</title>
+        <title>Sistema Grupo Boticário</title>
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, shrink-to-fit=no"
