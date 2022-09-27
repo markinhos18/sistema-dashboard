@@ -1,6 +1,6 @@
 
 <h1 align="center">
-    <b>Sistema Boticario</b>
+    <b>Sistema Dashboard</b>
    
 </h1>
 
